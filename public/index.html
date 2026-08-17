@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Donation & Emergency Donor Finder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🩸 Blood Donation & Emergency Donor Finder</h1>
+        <p>Find blood donors quickly during emergencies</p>
+    </header>
+
+    <main>
+
+        <!-- Register Donor -->
+        <section class="card">
+            <h2>Register as a Donor</h2>
+
+            <form id="donorForm">
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Full Name"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="age"
+                    placeholder="Age"
+                    min="18"
+                    max="65"
+                    required
+                >
+
+                <select id="bloodGroup" required>
+                    <option value="">Select Blood Group</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                </select>
+
+                <input
+                    type="text"
+                    id="location"
+                    placeholder="Location"
+                    required
+                >
+
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="Phone Number"
+                    required
+                >
+
+                <button type="submit">Register Donor</button>
+
+            </form>
+
+            <p id="message"></p>
+        </section>
+
+
+        <!-- Search Donors -->
+        <section class="card">
+
+            <h2>Find Emergency Donors</h2>
+
+            <div class="search-box">
+
+                <select id="searchBloodGroup">
+                    <option value="">All Blood Groups</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                </select>
+
+                <input
+                    type="text"
+                    id="searchLocation"
+                    placeholder="Enter location"
+                >
+
+                <button onclick="findDonors()">Search</button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Donor List -->
+        <section class="card">
+
+            <h2>Available Donors</h2>
+
+            <div id="donorList">
+                <p>Loading donors...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
